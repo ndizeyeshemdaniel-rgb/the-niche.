@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Niche app</title>
+<meta name="claude:search" content="Phone-style app for The Niche, a weekend talk show. People search the show's YouTube videos, save favourites, watch them on a player screen, flip a daily fact card, sign in to keep their list, and ask to be on the show through WhatsApp. Dark blue, cream and copper, with a tab bar and a large microphone. Also: talk show app, video app.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1b28">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1b28;--up:#12293b;--blue:#2a6a96;--cream:#f0ebe2;--dim:#b3c1cc;--cop:#e59a6b;--line:#24435a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--cream);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Figtree,system-ui,sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:32px}h2{font-size:21px}h3{font-size:17px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+svg{display:block}.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px}.bar img{width:44px;height:44px}.bar b{font:600 20px Fredoka,sans-serif;flex:1}#ac{width:44px;height:44px;border-radius:50%;background:var(--up);display:grid;place-items:center;font:600 19px Fredoka,sans-serif}#ac[hidden]{display:none}#ac.in{background:var(--cop);color:#1d120b}
+main{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.scr{padding:8px 18px 32px;max-width:900px;margin:auto}.scr[hidden]{display:none}
+.scr:not([hidden]){animation:in .22s ease-out}@keyframes in{from{opacity:.3;transform:translateY(8px)}}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--up);border-top:1px solid var(--line);padding:6px 6px 8px}
+.tabs a{display:grid;justify-items:center;gap:3px;min-height:54px;align-content:center;font-size:13px;font-weight:600;color:var(--dim);border-radius:14px}
+.tabs a[aria-current]{color:var(--cop)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;font-weight:600;background:var(--cop);color:#1d120b}
+.btn.q{background:none;color:var(--cream);border:1.5px solid #5f8299}
+button,.btn,.til,.it>a{transition:transform .18s}button:active,.btn:active,.til:active,.it>a:active{transform:scale(.95)}
+.tabs .ic{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.tabs a[aria-current] .ic{transform:translateY(-3px) scale(1.16)}
+.bar img{animation:sway 5s ease-in-out infinite;transform-origin:50% 60%}@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.5)}}
+.up>*{animation:up .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--n,0)*50ms)}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:20px;background:#0f2c42;animation:out .4s 1.5s forwards}#intro img{width:150px;animation:logo .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes logo{from{transform:scale(.2) rotate(-40deg);opacity:0}}@keyframes out{to{opacity:0;visibility:hidden}}
+.eq{display:flex;align-items:center;gap:4px;height:44px}.eq i{width:6px;height:100%;border-radius:9px;background:var(--cop);animation:eq .8s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.17s)}@keyframes eq{from{transform:scaleY(.2)}}
+.btn .eq{height:16px;gap:2px}.btn .eq i{width:3px;background:#1d120b}
+@media(min-width:900px){.app{grid-template:auto minmax(0,1fr)/112px minmax(0,1fr)}.bar{grid-column:2}.tabs{grid-area:1/1/3/2;grid-template-columns:1fr;grid-auto-rows:74px;align-content:center;border:0;border-right:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="intro" aria-hidden="true"><img src="logo.png" alt=""><div class="eq"><i style="--n:0"></i><i style="--n:3"></i><i style="--n:1"></i><i style="--n:4"></i><i style="--n:2"></i><i style="--n:5"></i><i style="--n:1"></i></div></div><div id="gate" hidden><div class="top"><img src="logo.png" alt=""><h1 id="gT">Welcome to The Niche</h1><p id="gP">Create a free account to watch, save videos and find them on any phone.</p></div><div id="gF"></div></div><div class="app">
+<header class="bar"><img src="logo.png" alt=""><b id="ttl">The Niche</b><a id="ac" href="#account" aria-label="Your account" hidden><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a></header>
+<main id="main">
+
+<style>
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(160deg,#2f76a5,#16405e 60%,#0f2c42);min-height:min(56vh,410px);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero>div{position:relative;max-width:340px}
+.hero p{margin:6px 0 16px}
+.rings circle{transform-origin:292px 98px;animation:ring 4.5s linear infinite}.rings circle:nth-child(2){animation-delay:-1.5s}.rings circle:nth-child(3){animation-delay:-3s}@keyframes ring{from{transform:scale(.8);opacity:.45}to{transform:scale(3.4);opacity:0}}
+.mic{transform-origin:240px 260px;animation:mic 6s ease-in-out infinite}@keyframes mic{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg) translateY(-5px)}}
+.go{margin-top:20px;background:var(--up);border-radius:24px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}.go>div{flex:1 1 170px}.go p{color:var(--dim);font-size:15px}
+.trk{height:10px;border-radius:9px;background:#24435a;margin-top:10px;overflow:hidden}.trk i{display:block;height:100%;border-radius:9px;background:var(--cop);transition:width .9s cubic-bezier(.2,.8,.3,1)}
+.spin{animation:spin .6s}@keyframes spin{to{transform:rotate(360deg)}}
+.fc{perspective:1100px;height:236px;scroll-snap-align:center}.fc .in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.5,1)}.fc.on .in{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:22px;background:var(--c);display:flex;flex-direction:column;text-align:left;overflow:hidden}
+.fr{width:100%;justify-content:space-between}.fr:active{transform:none}.fr b{font:600 24px/1.18 Fredoka,sans-serif;max-width:15em}.fr span{font-weight:600}.fr em{position:absolute;right:-6px;bottom:-62px;font:600 210px/1 Fredoka,sans-serif;opacity:.17}
+.bk{transform:rotateY(180deg);background:var(--cream);color:#12293b;justify-content:space-between}.bk strong{font:600 34px/1 Fredoka,sans-serif;color:#9a4a20}.bk p{margin:6px 0 0;font-size:16px;line-height:1.4}.bk div:last-child{display:flex;gap:8px}.bk .btn{min-height:44px;padding:8px 18px;background:#16405e;color:#fff}.bk .btn.q{background:none;color:#12293b}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:26px 0 10px}.hd a{color:var(--cop);font-weight:600;min-height:44px;display:flex;align-items:center}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 10px;scroll-padding:18px}
+.til{flex:0 0 200px;scroll-snap-align:start}.til h3{margin-top:9px}
+.art{position:relative;border-radius:18px;background:var(--c);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.art i{width:5px;border-radius:9px;background:#f0ebe2;opacity:.85}
+.inv{margin-top:20px;border-radius:24px;background:var(--cream);color:#12293b;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.inv p{max-width:44ch}.inv .btn{background:#16405e;color:#fff}
+.srow .til{flex-basis:128px}.srow .art{aspect-ratio:3/4}.srow h3{font-size:15px}
+.til h3,.it h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}.it h3{font-size:16px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art.s img{object-position:50% 30%}
+.abt{margin-top:26px;color:var(--dim)}.abt h2{color:var(--cream);margin-bottom:6px}.abt p{max-width:62ch}.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+<section class="scr" id="s-home">
+<div class="hero"><svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#0c2536"/><stop offset=".45" stop-color="#2d6d99"/><stop offset="1" stop-color="#0d2a3e"/></linearGradient><radialGradient id="r" cx=".38" cy=".3"><stop stop-color="#5b9cc6"/><stop offset="1" stop-color="#143a55"/></radialGradient><pattern id="m" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="#0a2233" stroke-width="2.4"/></pattern></defs>
+<g class="rings" fill="none" stroke="#f0ebe2" stroke-width="2"><circle cx="292" cy="98" r="70"/><circle cx="292" cy="98" r="70"/><circle cx="292" cy="98" r="70"/></g><g class="mic">
+<g transform="rotate(48 292 98)"><path d="M256 140H328L313 390H271Z" fill="url(#g)"/><rect x="250" y="128" width="84" height="17" rx="6" fill="#e59a6b"/><rect x="250" y="128" width="84" height="5" rx="2.5" fill="#f7c7a5"/><circle cx="292" cy="80" r="60" fill="url(#r)"/><circle cx="292" cy="80" r="60" fill="url(#m)" opacity=".6"/><rect x="231" y="76" width="122" height="9" rx="4" fill="#e59a6b"/><rect x="284" y="180" width="16" height="34" rx="8" fill="#0a2233"/></g></g></svg>
+<div><h1>Where Innovation Meets Conversation</h1><p><span id="hi">Welcome.</span> A weekend talk show with Jidia Gasana</p><a class="btn" id="play" href="#watch"><span class="eq" aria-hidden="true"><i style="--n:0"></i><i style="--n:3"></i><i style="--n:1"></i></span>Play latest video</a></div></div>
+<div class="go"><div><h2>Can't choose?</h2><p id="pt"></p><div class="trk"><i id="pb" style="width:0"></i></div></div><button class="btn" id="sur"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Surprise me</button></div>
+<div class="hd"><h2>Did you know?</h2></div><div id="day"></div>
+<div class="hd"><h2>Videos</h2><a href="#videos">See all</a></div><div class="row" id="row"></div>
+<div class="hd"><h2>Shorts</h2><a href="#shorts">See all</a></div><div class="row srow" id="srow"></div>
+<div class="inv"><div><h2>Have a story to share?</h2><p>Tell us your idea and ask to be on the show.</p></div><a class="btn" href="#join">Be on the show</a></div>
+<div class="abt"><h2>About The Niche</h2><p>Hosted by Jidia Gasana at the UniPod. Innovators, entrepreneurs and tech enthusiasts talk honestly about the ideas shaping tomorrow.</p><div class="lk"><a class="btn q" href="https://www.youtube.com/@TheNiche2025" target="_blank" rel="noopener">YouTube</a><a class="btn q" href="https://www.instagram.com/theniche_talkshow" target="_blank" rel="noopener">Instagram</a></div></div>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;margin:12px -18px 14px;padding:3px 18px;overflow-x:auto;scrollbar-width:none}.seg button{flex:none}.seg button{min-height:44px;padding:8px 18px;border-radius:99px;background:var(--up);font-weight:600;color:var(--dim)}.seg [aria-pressed=true]{background:var(--cream);color:#12293b}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.it{display:flex;align-items:center;background:var(--up);border-radius:20px;padding:10px}.it>a{flex:1;display:flex;align-items:center;gap:14px}.it .art{flex:0 0 104px}.it small{font-size:14px;color:var(--dim)}
+.fd{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 16px}#s-videos{max-width:1240px}
+.vc>a:first-child{display:block}.vc .art{aspect-ratio:16/9;border-radius:16px}.vc div.m{display:flex;gap:12px;margin-top:11px;align-items:flex-start}.vc .m img{width:38px;height:38px;flex:none}.vc .m a{flex:1}.vc h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.28}.vc small{font-size:14px;color:var(--dim)}.vc .sv{margin:-6px -10px 0 0;flex:none}
+.shf{grid-column:1/-1}.shf .hd{margin:4px 0 8px}.shf .til{flex-basis:148px}.shf .art{aspect-ratio:9/14}
+@media(max-width:640px){.vc .art{margin-inline:-18px;border-radius:0}}
+.sv{width:48px;height:48px;display:grid;place-items:center;color:var(--dim)}.sv[aria-pressed=true]{color:var(--cop)}.sv[aria-pressed=true] svg{fill:currentColor}
+.emp{text-align:center;padding:14vh 20px;color:var(--dim)}.emp svg{width:54px;height:54px;margin:0 auto 14px;color:var(--cop)}.emp h2{color:var(--cream)}.emp .btn{margin-top:18px}
+</style>
+<section class="scr" id="s-videos" hidden><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"><div class="seg" id="seg"><button data-f="all" aria-pressed="true">All</button><button data-f="new" aria-pressed="false">Not opened yet</button><button data-f="ai" aria-pressed="false">AI</button><button data-f="biz" aria-pressed="false">Business</button><button data-f="inv" aria-pressed="false">Inventions</button><button data-f="pay" aria-pressed="false">Cashless</button><button data-f="job" aria-pressed="false">Careers</button><button data-f="kid" aria-pressed="false">Young innovators</button></div><div class="lst fd" id="all"></div></section>
+<section class="scr" id="s-saved" hidden><div class="lst" id="sav"></div><div class="emp" id="emp"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><h2>No saved videos yet</h2><p>Tap the bookmark beside a video to keep it here.</p><a class="btn" href="#videos">Browse videos</a></div></section>
+
+<style>
+#s-watch{padding-top:0}.ply:not(.sh){position:sticky;top:0;z-index:3}@media(max-width:640px){.ply:not(.sh){margin-inline:-18px;border-radius:0}}.ply{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;margin-bottom:16px}.ply.sh{aspect-ratio:9/16;height:min(66vh,620px);max-width:100%;margin-inline:auto}.ply iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ply .art{width:100%;height:100%;border-radius:0}
+.off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;background:rgba(11,27,40,.74)}
+.wt{display:flex;gap:10px;align-items:start;justify-content:space-between}.wt h2{line-height:1.25}#s-watch .nx{margin:22px 0 10px}
+</style>
+<style>
+main.fs{overflow:hidden}main.fs #s-shorts{height:100%;padding:0;max-width:none;position:relative}
+.sf{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.sl{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:0 10px 12px;justify-content:center}
+.sm{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:100%}
+.pl{position:relative;height:100%;aspect-ratio:9/16;max-width:calc(100% - 60px);border-radius:20px;overflow:hidden;background:#000}.pl iframe,.pl>.art{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;aspect-ratio:auto}
+.pl>button{position:absolute;inset:0;width:100%;display:grid;place-items:center}.pl>button:active{transform:none}.pl>button span{width:76px;height:76px;border-radius:50%;background:rgba(11,27,40,.72);display:grid;place-items:center}.pl>button svg{width:36px;height:36px;fill:currentColor;stroke:none}
+.rl{display:grid;gap:12px;width:52px;justify-items:center;font-size:13px;font-weight:600;text-align:center;padding-bottom:8px}.rl a,.rl button{display:grid;justify-items:center;gap:4px}.rl .sv,.rl i{width:50px;height:50px;border-radius:50%;background:var(--up);display:grid;place-items:center;color:var(--cream)}.rl .sv[aria-pressed=true]{color:var(--cop)}
+.cp{display:flex;gap:10px;align-items:center;width:min(100%,460px);margin:auto}.cp img{width:38px;height:38px}.cp h2{font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cp div{flex:1}.cp small{color:var(--dim);font-size:14px}
+</style>
+<section class="scr" id="s-shorts" hidden><div class="sf" id="sf" tabindex="0" aria-label="Shorts. Swipe up for the next one."></div></section>
+<section class="scr" id="s-watch" hidden><div class="ply" id="ply"></div><div class="wt"><h2 id="wt"></h2><button class="sv" id="ws" aria-label="Save this video"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div><a class="btn q" id="shr" target="_blank" rel="noopener" style="margin-top:14px">Share on WhatsApp</a><h2 class="nx">Up next</h2><div class="lst" id="nxt"></div></section>
+
+<style>
+form{display:grid;gap:16px;max-width:560px}label{display:grid;gap:6px;font-weight:600}input,textarea{width:100%;font:16px/1.5 Figtree,sans-serif;color:var(--cream);background:var(--up);border:1.5px solid #5f8299;border-radius:16px;padding:12px 15px}
+#join-p{color:var(--dim);margin:4px 0 18px;max-width:52ch}#note{color:var(--dim);font-size:15px}.call{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#s-join h2{margin-top:28px}
+</style>
+<style>
+.au{max-width:420px;margin:auto;width:100%}.gg{width:100%;background:#fff;color:#1f1f1f}.or{text-align:center;color:var(--dim);margin:14px 0}#af{gap:14px}#aM{min-height:24px;margin:12px 0 4px;color:#f7c7a5}.sw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.sw button{min-height:44px;font-weight:600;color:var(--cop)}.pv{color:var(--dim);font-size:14px;margin-top:8px}.pv a,#me a:not(.btn){text-decoration:underline}
+#gate{position:fixed;inset:0;z-index:7;background:linear-gradient(170deg,#1d5276,#0b1b28 46%);overflow-y:auto;padding:26px 20px 34px}#gate[hidden]{display:none}#gate .top{text-align:center;max-width:420px;margin:0 auto 20px}#gate .top img{width:104px;height:104px}#gate .top p{margin-top:6px}
+#me{max-width:480px;margin:auto}#me .who{display:flex;gap:14px;align-items:center;margin:8px 0 22px}#me .who b{width:64px;height:64px;border-radius:50%;background:var(--cop);color:#1d120b;display:grid;place-items:center;font:600 28px Fredoka,sans-serif;flex:none}#me .who p{color:var(--dim);overflow-wrap:anywhere}#me .btn{width:100%;margin-top:12px}#me .del{color:#f7b3a0;border-color:#a65f4c}#acIn p.nt{color:var(--dim);margin-bottom:16px;text-align:center}
+</style>
+<section class="scr" id="s-account" hidden><div id="acIn"><div class="au" id="au"><button class="btn gg" id="aG" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285f4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.300 5.300 0 0 1-2.300 3.500v2.900h3.700C21.800 18.900 23 15.900 23 12.300z"/><path fill="#34a853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3C3.700 21 7.600 23.500 12 23.500z"/><path fill="#fbbc05" d="M5.600 14.200a6.900 6.900 0 0 1 0-4.400v-3H1.800a11.500 11.500 0 0 0 0 10.400z"/><path fill="#ea4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700l3.300-3.300C17.700 1.600 15.100.5 12 .5 7.600.5 3.700 3 1.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg>Continue with Google</button><p class="or">or use your email</p>
+<form id="af"><label for="aN" id="aNl">Your name<input id="aN" autocomplete="name" maxlength="60"></label><label for="aE">Email<input id="aE" type="email" autocomplete="email" required></label><label for="aP">Password<input id="aP" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn" id="aS">Create account</button></form>
+<p id="aM" role="status"></p><div class="sw"><button type="button" id="aT">I already have an account</button><button type="button" id="aF" hidden>Forgot password?</button></div><p class="pv">By continuing you accept our <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>. Under 13? Ask a parent to sign in with you.</p></div></div><div id="me" hidden><div class="who"><b id="mI"></b><div><h2 id="mN"></h2><p id="mE"></p></div></div><p id="mC"></p><a class="btn" href="#saved">See saved videos</a><button class="btn q" id="mO">Sign out</button><button class="btn q del" id="mD">Delete my account</button><p id="mM" role="status" style="margin:14px 0"></p><p><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></div></section>
+<section class="scr" id="s-join" hidden><p id="join-p">Tell us who you are and what you want to talk about. We'll get your message on WhatsApp.</p>
+<form id="jf"><label for="fName">Your name<input id="fName" autocomplete="name" maxlength="80" required></label><label for="fPhone">Phone number<input id="fPhone" type="tel" autocomplete="tel" maxlength="30" required></label><label for="fTopic">Your topic<input id="fTopic" maxlength="120" required></label><a class="btn" id="wa" href="https://wa.me/250731000151" target="_blank" rel="noopener">Continue in WhatsApp</a><p id="note" role="status">WhatsApp opens with everything you wrote. Press send there to finish. The app does not store your details.</p></form>
+<h2>Prefer to call?</h2><div class="call"><a class="btn q" href="tel:0788312193">0788 312 193</a><a class="btn q" href="tel:0731000151">0731 000 151</a></div></section>
+</main>
+<nav class="tabs" aria-label="Main">
+<a href="#home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#videos"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Videos</a>
+<a href="#shorts"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="4"/><path d="M10.5 9l4 3-4 3z"/></svg>Shorts</a>
+<a href="#saved"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Saved</a>
+<a href="#join"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg>Join</a></nav></div>
+<script src="accounts.js"></script>
+<script>{
+/* The live list is videos.json, which updates itself on GitHub. This copy is only used if that file cannot load. */
+const shape=l=>l.filter(v=>/^[\w-]{11}$/.test(v.id)).map((v,i)=>({id:v.id,t:String(v.title||"The Niche video"),g:String(v.topics||""),i}));
+let VIDEOS=shape([
+  {"id": "-urX2QcluK0", "title": "What Quantum Computing Means for Your Business: Prof. Thomas Konrad", "topics": "biz"},
+  {"id": "8Z5oJoFCjsI", "title": "Smart Meters by Exodus, a Student Founded Company to Enhance Utility Sharing among Communities", "topics": "inv"},
+  {"id": "VKfIweAFeeU", "title": "Growthwave Uses Grant to Boost Tech Skills & AI in High Schools", "topics": "ai kid"},
+  {"id": "5wHZg_3nvyU", "title": "Student in Textile designs a smart diaper to detect waste and send SMS alerts", "topics": "inv"},
+  {"id": "6erVUxiuQpU", "title": "Ejolabs' Kinyarwanda AI, Ejochat will drive adoption in Rural Areas", "topics": "ai"},
+  {"id": "M9QruSg2bxQ", "title": "Founder of School on Air highlights the Role of Edutech in addressing Industry Needs", "topics": "job"},
+  {"id": "AElniklfS3w", "title": "The Niche Shades Light on its Weekend Kids Tech Bootcamp with MODIGI Tech Online Academy", "topics": "kid"},
+  {"id": "d7-8LLx5FXM", "title": "Jackal Tech, a Rwandan startup trains 400 interns globally using technology", "topics": "job biz"},
+  {"id": "jbVARWc3WQs", "title": "Automated livestock brooding system saving farmers production losses and fuel by 30%: Afrinnox", "topics": "inv"},
+  {"id": "LPgSsyusYGs", "title": "Insights on the Future of Work & Technology Evolution; Emmanuel The Career Coach", "topics": "job"},
+  {"id": "WrNWznvhIzI", "title": "Digital Twins & Immersive Virtual Reality Innovation for Museums Experiences", "topics": "inv"},
+  {"id": "EpWwDq8sFgA", "title": "Self Vending IoT Embedded Kiosk for Reproductive Health", "topics": "inv"},
+  {"id": "cyp0DBkN9JQ", "title": "IoT Embedded Self Vending Kiosk for Reproductive Health", "topics": "inv"},
+  {"id": "NHg-zOXoN_U", "title": "12 Yr old Daniel Developed a Chatbot to Deal with Bullying", "topics": "ai kid"},
+  {"id": "eC8inc27rRs", "title": "AI Demystified by Victor Muvunyi who Revisited The Niche", "topics": "ai"},
+  {"id": "BCBC7Zm0XSw", "title": "How Virtual Tours Are Impacting Business Marketing: Innorios CTO", "topics": "biz"},
+  {"id": "TOCmN0bwe9Q", "title": "Yali Labs is developing a Kinyarwanda AI model", "topics": "ai"},
+  {"id": "ZTGfcWAKiSc", "title": "Richard Muhirwa explains his UAV project as a Rwandan Innovator", "topics": "inv"},
+  {"id": "6oh3VpbHUs4", "title": "12 Year Old Makes Games From Scratch", "topics": "kid"},
+  {"id": "tK9d5fm2gLo", "title": "Noneho RUTEC Yazanye Ikiraro K'inkoko Kigezehwo K'icyuma", "topics": "inv"},
+  {"id": "BtVXqH2cRC8", "title": "Opportunities for Women in ICT: Kevine, Founder of Natcom, a 13 Year Old Rwandan Training Center", "topics": "job biz"},
+  {"id": "zJS5OGdNETs", "title": "\"The Cashless Journey\" with Patrick Who Founded a regional Fintech, Mobicash in 2007", "topics": "pay"},
+  {"id": "OYR9lJsuPGQ", "title": "Rwanda's Big Strides in the Cashless Agenda", "topics": "pay"},
+  {"id": "_CoZi6-kmvU", "title": "Will AI Take Our Jobs? What are The Opportunities? Emerging Technologies Expert, Victor Muvunyi", "topics": "ai job"},
+  {"id": "XUYIxPbpXag", "title": "Gana RUTEC baguhe Inzu Z'inkoko Zigezweho Zirinda Inkoko Kwandura Indwara N'ibihombo", "topics": "inv"},
+  {"id": "zu_IxJI0WX4", "title": "Urubuga infomaster.rw Ruranga Umusaruro W'ubuhinzi Ubworozi N'ibindi, Rukeneye Abakozi 2,148", "topics": "biz job"},
+  {"id": "BhZJT5Jkq88", "title": "Building a Sustainable & Resilient Business using the 4Ps", "topics": "biz"},
+  {"id": "_BabSlDyY5w", "title": "All in one Wooden Poultry Cage Home Grown Solution: Interview with RUTEC", "topics": "inv"},
+  {"id": "7uA7H3iv8D0", "title": "Entrepreneurship Explained by an 11 yr old", "topics": "biz kid"},
+  {"id": "8ulLJ3RYlAA", "title": "Smart meters by Exodus in water conservation and optimising shared resources", "topics": "short inv"},
+  {"id": "TFlIDfdAjkg", "title": "Rwandan 13 Yr Old uses AI to raise Awareness on Cyber Crimes", "topics": "short ai kid"},
+  {"id": "FdJCtdJ3tDk", "title": "13 yr old Daniel uses AI to raise Awareness on Hacking", "topics": "short ai kid"},
+  {"id": "8CNCUVhSqAg", "title": "Investing should be automatic; founder of Investa", "topics": "short biz"},
+  {"id": "Dh7KOM15BjY", "title": "Emmanuel the Career Coach shares Insights on Positioning Yourself for The Future Workplace", "topics": "short job"},
+  {"id": "fR0uHX-Qy2E", "title": "AI Demystified: Innovation and Emerging Technologies", "topics": "short ai"},
+  {"id": "qJ9HIB2Dn1g", "title": "Introducing the talk show \"The Niche\": Exemplary Business Strategies", "topics": "short biz"}
+]);const isS=v=>v.g.split(" ").includes("short");
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k))||[])}catch{return new Set}},keep=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch{}sync?.()};let sync=null,me=null;
+const saved=load("niche-saved"),seen=load("niche-seen");let filt="all",cur=VIDEOS[0].id,tap=false;
+/* YouTube players only load on your own web address, not inside Claude. */
+const CAN=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);window.CAN_YT=CAN;
+const url=v=>"https://www.youtube.com/watch?v="+v.id,col=["#2a6a96","#a65f38","#3d5568","#1d7f86"];
+const art=v=>`<div class="art${isS(v)?" s":""}" style="--c:${col[v.i%4]}" aria-hidden="true">${[...v.id].map(c=>`<i style="height:${16+c.charCodeAt(0)*7%52}%"></i>`).join("")}<img src="pics/v-${v.id}.jpg" alt="" loading="lazy" onerror="if(CAN_YT&&!this.dataset.t){this.dataset.t=1;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg'}else this.remove()"></div>`;
+const item=v=>`<div class="it"><a data-v="${v.id}" href="#watch">${art(v)}<div><h3>${esc(v.t)}</h3><small>${seen.has(v.id)?"Opened":isS(v)?"Watch short":"Watch"}</small></div></a><button class="sv" data-s="${v.id}" aria-pressed="${saved.has(v.id)}" aria-label="Save ${esc(v.t)}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div>`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const FACTS=[["1973","Who did the inventor call on the first handheld mobile phone call?","A rival. Martin Cooper of Motorola rang a competitor at Bell Labs from a New York street to say he had won the race."],
+["1992","What did the first text message say?","Merry Christmas. It was sent on 3 December from a computer, because phones could not yet type texts."],
+["2016","What did Rwanda start delivering by drone?","Blood. Rwanda launched a national drone service that flies blood to hospitals that are hard to reach by road."],
+["1943","Which film star helped invent secret radio signals?","Hedy Lamarr. She patented frequency hopping during the war, an idea later used in Bluetooth.",1942],
+["1957","What was bubble wrap first meant to be?","Wallpaper. Its makers sealed two shower curtains together with air inside. It failed on walls and won in boxes."],
+["2005","What is the first YouTube video about?","Elephants. A co-founder filmed 19 seconds at a zoo and called it Me at the zoo."],
+["1947","What was the famous first computer bug?","A real moth. Engineers at Harvard found it stuck in their machine and taped it into the logbook."],
+["1920","Where does the word robot come from?","A play. Czech writer Karel Capek used it for artificial workers. It comes from a word for forced labour."],
+["1843","Who is often called the first computer programmer?","Ada Lovelace. She published steps for a machine to follow about a century before modern computers."],
+["2007","Which country made paying by phone an everyday habit?","Kenya. M-Pesa launched there and let people send money with a simple phone, without a bank account."],
+["1991","Why was the first webcam invented?","For coffee. Cambridge researchers pointed a camera at the pot so nobody walked to it when it was empty."],
+["1968","Which office favourite began with a glue that was too weak?","Sticky notes. A scientist wanted strong glue, made a weak one, and a colleague later used it for bookmarks."]].map(f=>[f[3]||f[0],f[1],f[2]]);
+const flip=(f,i)=>`<div class="fc" style="--c:${col[i%4]}"><div class="in"><button class="fr" data-flip><b>${f[1]}</b><span>Tap to reveal</span><em aria-hidden="true">?</em></button><div class="bk" inert><div><strong>${f[0]}</strong><p>${f[2]}</p></div><div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Did you know? "+f[1]+" "+f[2]+" From The Niche app.")}">Share</a><button class="btn q" data-flip>Turn back</button></div></div></div></div>`;
+const now=new Date(),today=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5)%FACTS.length;$("#day").innerHTML=flip(FACTS[today],today);
+$("#hi").textContent=now.getHours()<12?"Good morning.":now.getHours()<18?"Good afternoon.":"Good evening.";
+$("#sur").onclick=()=>{const l=VIDEOS.filter(v=>!seen.has(v.id)),a=l.length?l:VIDEOS;$("#sur svg").classList.add("spin");setTimeout(()=>{$("#sur svg").classList.remove("spin");open(a[Math.floor(Math.random()*a.length)].id)},calm?0:550)};
+const intro=$("#intro");let shown=false;try{shown=sessionStorage.getItem("niche-in");sessionStorage.setItem("niche-in",1)}catch{}if(shown||calm)intro.remove();else setTimeout(()=>intro.remove(),2000);intro.onclick=()=>intro.remove();
+const enter=()=>$$(".lst,.row").forEach(l=>{l.classList.remove("up");if(!l.offsetWidth)return;void l.offsetWidth;[...l.children].slice(0,8).forEach((c,i)=>c.style.setProperty("--n",i));l.classList.add("up")});
+const til=v=>`<a class="til" data-v="${v.id}" href="${isS(v)?"#shorts":"#watch"}">${art(v)}<h3>${esc(v.t)}</h3></a>`;
+const card=v=>`<div class="vc"><a data-v="${v.id}" href="#watch" tabindex="-1" aria-hidden="true">${art(v)}</a><div class="m"><img src="logo.png" alt=""><a data-v="${v.id}" href="#watch"><h3>${esc(v.t)}</h3><small>The Niche${seen.has(v.id)?" (opened)":""}</small></a><button class="sv" data-s="${v.id}" aria-pressed="${saved.has(v.id)}" aria-label="Save ${esc(v.t)}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div></div>`;
+const drawSaved=()=>{const s=VIDEOS.filter(v=>saved.has(v.id));$("#sav").innerHTML=s.map(item).join("");$("#emp").hidden=s.length>0};
+const draw=()=>{const w=$("#q").value.trim().toLowerCase(),l=VIDEOS.filter(v=>(filt=="all"||(filt=="new"?!seen.has(v.id):v.g.split(" ").includes(filt)))&&v.t.toLowerCase().includes(w)),f=l.filter(v=>!isS(v)).map(card),sh=l.filter(isS);
+if(sh.length)f.splice(Math.min(2,f.length),0,`<div class="shf"><div class="hd"><h2>Shorts</h2><a href="#shorts">See all</a></div><div class="row">${sh.slice(0,12).map(til).join("")}</div></div>`);
+$("#all").innerHTML=f.join("")||`<p>${w||filt!="new"?"No video matches that.":"You have opened every video."}</p>`;drawSaved();
+const u=VIDEOS.filter(v=>!isS(v)),n=u.findIndex(v=>v.id==cur);$("#nxt").innerHTML=[...u.slice(n+1),...u.slice(0,Math.max(n,0))].slice(0,8).map(item).join("");$("#ws").setAttribute("aria-pressed",saved.has(cur));$$(".lst,.row").forEach(l=>l.classList.remove("up"));
+const k=VIDEOS.filter(v=>seen.has(v.id)).length;$("#pt").textContent=k?`You have opened ${k} of ${VIDEOS.length} videos.`:"Let us pick your first video.";$("#pb").style.width=k/VIDEOS.length*100+"%"};
+/* Shorts: one per screen, swipe to move. After the first tap on play, each next short starts by itself. */
+let si=0,roll=false;const sf=$("#sf"),shs=()=>VIDEOS.filter(isS);
+const face=v=>art(v)+`<button data-p aria-label="Play ${esc(v.t)}"><span><svg class="ic" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span></button>`;
+const feed=()=>{sf.innerHTML=shs().map(v=>`<article class="sl" data-id="${v.id}"><div class="sm"><div class="pl">${face(v)}</div><div class="rl"><button data-s="${v.id}" aria-pressed="${saved.has(v.id)}" class="sv" aria-label="Save ${esc(v.t)}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Watch this on The Niche: ${v.t}\nhttps://www.youtube.com/shorts/${v.id}`)}"><i><svg class="ic" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 1-7 5-11 11-11z"/></svg></i>Share</a><button data-n="-1" aria-label="Previous short"><i><svg class="ic" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></i></button><button data-n="1" aria-label="Next short"><i><svg class="ic" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></i></button></div></div><div class="cp"><img src="logo.png" alt=""><div><h2>${esc(v.t)}</h2><small>The Niche</small></div></div></article>`).join("")||"<p>No shorts yet.</p>"};
+const quiet=x=>[...sf.children].forEach((e,i)=>{if(i!=x&&(e.querySelector("iframe,.off"))){const v=shs()[i];if(v)e.querySelector(".pl").innerHTML=face(v)}});
+const run=()=>{const v=shs()[si],e=sf.children[si];if(!v||!e||e.querySelector("iframe,.off"))return;seen.add(v.id);keep("niche-seen",seen);
+e.querySelector(".pl").innerHTML=CAN?`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${v.id}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`${art(v)}<div class="off"><p>Shorts play here once the app is on its own web address.</p><a class="btn" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></div>`};
+const hop=(i,fast)=>{const n=sf.children.length;if(n)sf.scrollTo({top:Math.max(0,Math.min(n-1,i))*sf.clientHeight,behavior:fast||calm?"auto":"smooth"})};
+let st;sf.onscroll=()=>{clearTimeout(st);st=setTimeout(()=>{if(!sf.clientHeight)return;const i=Math.round(sf.scrollTop/sf.clientHeight);if(i!=si){si=i;quiet(si);if(roll&&CAN)run()}},120)};
+sf.onclick=e=>{const n=e.target.closest("[data-n]");if(e.target.closest("[data-p]")){roll=true;run()}if(n)hop(si+ +n.dataset.n)};
+sf.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();hop(si+d)}};addEventListener("resize",()=>hop(si,true));
+const open=id=>{const v=VIDEOS.find(v=>v.id==id);if(!v)return;tap=true;if(isS(v)){si=shs().indexOf(v);roll=true;if(location.hash=="#shorts")go();else location.hash="shorts"}else{cur=id;if(location.hash=="#watch")go();else location.hash="watch"}};
+const watch=()=>{const v=VIDEOS.find(v=>v.id==cur);$("#wt").textContent=v.t;$("#ply").classList.toggle("sh",isS(v));$("#shr").href="https://wa.me/?text="+encodeURIComponent(`Watch this on The Niche: ${v.t}\n${url(v)}`);
+$("#ply").innerHTML=CAN?`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1${tap?"&autoplay=1":""}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+:`${art(v)}<div class="off"><p>Videos play here once the app is on its own web address.</p><a class="btn" href="${url(v)}" target="_blank" rel="noopener">Watch on YouTube for now</a></div>`;seen.add(v.id);keep("niche-seen",seen);draw()};
+$("#q").oninput=()=>draw();
+$("#ws").onclick=()=>{saved.has(cur)?saved.delete(cur):saved.add(cur);keep("niche-saved",saved);draw()};
+const build=()=>{const full=VIDEOS.filter(v=>!isS(v));$("#row").innerHTML=full.slice(1,9).map(til).join("");$("#srow").innerHTML=shs().slice(0,10).map(til).join("");$("#play").dataset.v=(full[0]||VIDEOS[0]).id;feed();if(!$("#s-shorts").hidden)hop(si,true)};build();
+fetch("videos.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const hide=d?.hide||[],l=shape(d?.videos||[]).filter(v=>!hide.includes(v.id));if(l.length&&JSON.stringify(l)!=JSON.stringify(VIDEOS)){VIDEOS=l;build();draw()}}).catch(()=>{});
+$("#main").addEventListener("click",e=>{const b=e.target.closest("[data-s]"),a=e.target.closest("[data-v]");
+if(b){const id=b.dataset.s;saved.has(id)?saved.delete(id):saved.add(id);keep("niche-saved",saved);$$(`[data-s="${id}"]`).forEach(x=>x.setAttribute("aria-pressed",saved.has(id)));if(cur==id)$("#ws").setAttribute("aria-pressed",saved.has(id));b.firstElementChild.classList.remove("pop");void b.offsetWidth;b.firstElementChild.classList.add("pop");drawSaved();}
+const fl=e.target.closest("[data-flip]");if(fl){const c=fl.closest(".fc"),on=c.classList.toggle("on");c.querySelector(".bk").inert=!on;c.querySelector(".fr").inert=on;c.querySelector(on?".bk .btn":".fr").focus({preventScroll:true})}
+if(a){e.preventDefault();open(a.dataset.v)}});
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;$$("#seg button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw();enter()};
+const T={home:"The Niche",videos:"Videos",shorts:"Shorts",saved:"Saved",join:"Be on the show",watch:"Now playing",account:"Your account"};
+const go=()=>{const h=T[location.hash.slice(1)]?location.hash.slice(1):"home";for(const k in T)$("#s-"+k).hidden=k!=h;$("#ttl").textContent=T[h];$$(".tabs a").forEach(a=>a.hash=="#"+(h=="watch"?"videos":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("#main").scrollTop=0;h=="watch"?watch():$("#ply").innerHTML="";$("#main").classList.toggle("fs",h=="shorts");if(h=="shorts"){hop(si,true);quiet(si);if(roll&&CAN)run()}else{quiet(-1);if(h!="watch")draw()}enter()};
+addEventListener("hashchange",go);
+const F=["fName","fPhone","fTopic"],val=i=>$("#"+i).value.trim();
+const msg=()=>`Hello, I would like to be on The Niche.\n\n*Name:* ${val("fName")}\n*Phone number:* ${val("fPhone")}\n*Topic:* ${val("fTopic")}`;
+const upd=()=>$("#wa").href="https://wa.me/250731000151?text="+encodeURIComponent(msg());
+$("#jf").oninput=upd;$("#jf").onsubmit=e=>e.preventDefault();$("#jf").onchange=upd;$("#wa").onclick=e=>{upd();if(!$("#jf").reportValidity())e.preventDefault()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(F.map(i=>[i,$("#"+i).value])));hot?.ready?.(d=>{F.forEach(i=>{if(d?.[i])$("#"+i).value=d[i]});upd()});
+draw();upd();go();
+/* ---- Accounts: real sign-in through Google Firebase. Runs only when accounts.js holds the Firebase details. */
+const KEY=window.NICHE_ACCOUNTS,LIVE=!!(KEY&&CAN),MUST=window.NICHE_MUST_SIGN_IN!==false,SHOW=!CAN;
+const au=$("#au"),gate=$("#gate"),say=t=>$("#aM").textContent=t||"";let mode="new",FB=null;
+const put=g=>{(g?$("#gF"):$("#acIn")).append(au);gate.hidden=!g;$(".app").inert=g};
+const face2=m=>{mode=m;const n=m=="new";$("#aNl").hidden=!n;$("#aN").required=n;$("#aS").textContent=n?"Create account":"Sign in";$("#aT").textContent=n?"I already have an account":"Create a new account";$("#aF").hidden=n;$("#aP").autocomplete=n?"new-password":"current-password";say("")};face2("new");
+const WHY={"auth/email-already-in-use":"That email already has an account. Choose I already have an account.","auth/invalid-credential":"The email or password is not right.","auth/wrong-password":"The email or password is not right.","auth/user-not-found":"The email or password is not right.","auth/invalid-email":"Please check the email address.","auth/weak-password":"Choose a longer password, at least 8 characters.","auth/password-does-not-meet-requirements":"Choose a stronger password with letters and numbers.","auth/too-many-requests":"Too many tries. Wait a few minutes, then try again.","auth/network-request-failed":"No connection. Check your internet and try again.","auth/popup-closed-by-user":"The Google window closed before you finished.","auth/cancelled-popup-request":"","auth/popup-blocked":"Your browser blocked the Google window. Allow pop-ups, or use your email.","auth/configuration-not-found":"Accounts are not switched on in Firebase yet.","auth/unauthorized-domain":"This web address is not allowed in Firebase yet.","auth/operation-not-allowed":"This way of signing in is not switched on in Firebase yet."};
+const tell=e=>WHY[e?.code]??"Something went wrong. Please try again.";
+const busy=async f=>{au.querySelectorAll("button").forEach(b=>b.disabled=true);say("One moment...");try{await f();say("")}catch(e){say(tell(e))}au.querySelectorAll("button").forEach(b=>b.disabled=false)};
+const demo=()=>say("This is a preview. Sign-in starts working once Firebase is connected.");
+$("#aT").onclick=()=>face2(mode=="new"?"in":"new");
+$("#aG").onclick=()=>FB?busy(()=>FB.a.signInWithPopup(FB.auth,new FB.a.GoogleAuthProvider())):demo();
+$("#aF").onclick=()=>{if(!FB)return demo();if(!$("#aE").reportValidity())return;busy(async()=>{try{await FB.a.sendPasswordResetEmail(FB.auth,val("aE"))}catch(e){if(e.code!="auth/user-not-found")throw e}}).then(()=>{if(!$("#aM").textContent)say("If that email has an account, a link to set a new password is on its way.")})};
+$("#af").onsubmit=e=>{e.preventDefault();if(!FB)return demo();busy(async()=>{const m=val("aE"),w=$("#aP").value;if(mode=="new"){const c=await FB.a.createUserWithEmailAndPassword(FB.auth,m,w);await FB.a.updateProfile(c.user,{displayName:val("aN")});paint(c.user)}else await FB.a.signInWithEmailAndPassword(FB.auth,m,w);$("#aP").value=""})};
+const paint=u=>{const n=u?.displayName||u?.email?.split("@")[0]||"",i=(n[0]||"N").toUpperCase();$("#acIn").hidden=!!u;$("#me").hidden=!u;const a=$("#ac");a.classList.toggle("in",!!u);if(u){a.textContent=i;$("#mI").textContent=i;$("#mN").textContent=n;$("#mE").textContent=u.email||"";$("#mC").textContent="Your saved videos follow you to any phone where you sign in.";$("#hi").textContent=$("#hi").textContent.replace(/(,.*)?\.$/,"")+", "+n.split(" ")[0]+"."}else if(!a.firstElementChild){a.innerHTML='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>'}};
+const wipe=()=>{saved.clear();seen.clear();const k=sync;sync=null;keep("niche-saved",saved);keep("niche-seen",seen);sync=k;draw()};
+let tm;const push=()=>{if(!me||!FB)return;clearTimeout(tm);tm=setTimeout(()=>FB.s.setDoc(FB.s.doc(FB.db,"users",me.uid),{saved:[...saved].slice(-500),seen:[...seen].slice(-1000)}).catch(()=>{}),900)};
+const pull=async u=>{try{const d=await FB.s.getDoc(FB.s.doc(FB.db,"users",u.uid));if(me!==u)return;const x=d.exists()?d.data():{};(x.saved||[]).forEach(i=>saved.add(i));(x.seen||[]).forEach(i=>seen.add(i));keep("niche-saved",saved);keep("niche-seen",seen);draw()}catch{}};
+$("#mO").onclick=async()=>{clearTimeout(tm);const u=me;try{await FB.s.setDoc(FB.s.doc(FB.db,"users",u.uid),{saved:[...saved].slice(-500),seen:[...seen].slice(-1000)})}catch{}await FB.a.signOut(FB.auth)};
+let sure=false;$("#mD").onclick=async()=>{const b=$("#mD"),m=$("#mM");if(!sure){sure=true;b.textContent="Yes, delete it for good";m.textContent="This removes your account and saved list. It cannot be undone.";return}
+clearTimeout(tm);const age=Date.now()-new Date(me.metadata.lastSignInTime);if(age>24e4){m.textContent="To keep your account safe, sign out, sign in again, then delete it within a few minutes.";sure=false;b.textContent="Delete my account";return}
+try{sync=null;await FB.s.deleteDoc(FB.s.doc(FB.db,"users",me.uid));await FB.a.deleteUser(me);m.textContent=""}catch(e){m.textContent=e.code=="auth/requires-recent-login"?"Sign out, sign in again, then delete it.":tell(e)}sync=push;sure=false;b.textContent="Delete my account"};
+const stopAll=()=>{quiet(-1);$("#ply").innerHTML=""};
+const boot=async()=>{const U="https://www.gstatic.com/firebasejs/13.5.0/firebase-";if(MUST){put(true);say("Connecting...")}
+try{const [p,a,s]=await Promise.all([import(U+"app.js"),import(U+"auth.js"),import(U+"firestore-lite.js")]);const app=p.initializeApp(KEY);FB={a,s,auth:a.getAuth(app),db:s.getFirestore(app)};sync=push;say("");
+a.onAuthStateChanged(FB.auth,u=>{const had=me;me=u;paint(u);if(u){put(false);if(location.hash=="#account")location.hash="home";pull(u)}else{if(had){wipe();stopAll()}put(MUST);face2(had?"in":mode)}})}
+catch{say("Could not connect. Check your internet, then open the app again.")}};
+$("#ac").hidden=!(LIVE||SHOW);if(LIVE)boot();else if(SHOW){const n=document.createElement("p");n.className="nt";n.textContent="Preview of the sign-in screen people will see.";$("#acIn").prepend(n)}
+}</script></body></html>
